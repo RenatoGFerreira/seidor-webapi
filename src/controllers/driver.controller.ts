@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { DriverService } from "../services/driver.service";
-import { createDriverSchema, driverIdParamSchema, ListDriverDTO } from "../dto/driver.dto";
+import { createDriverSchema, driverIdParamSchema, ListDriverDTO, updateDriverSchema } from "../dto/driver.dto";
 const service = new DriverService();
 
 export class DriverController {
@@ -37,6 +37,25 @@ export class DriverController {
     }
   
     const driver = service.getById(parsed.data.id);
+    return res.json(driver);
+  }
+
+  update(req: Request, res: Response) {
+    const idParsed = driverIdParamSchema.safeParse(req.params);
+    if (!idParsed.success) {
+      return res.status(400).json({
+        errors: idParsed.error.format(),
+      });
+    }
+  
+    const bodyParsed = updateDriverSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      return res.status(400).json({
+        errors: bodyParsed.error.format(),
+      });
+    }
+  
+    const driver = service.update(idParsed.data.id, bodyParsed.data);
     return res.json(driver);
   }
 }

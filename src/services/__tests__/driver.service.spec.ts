@@ -5,6 +5,7 @@ jest.mock('uuid', () => ({
 
 import { DriverService } from '../driver.service';
 import { drivers } from '../../repositories/driver.repository';
+import { AppError } from '../../errors/app.error';
 
 describe('DriverService', () => {
     const service = new DriverService();
@@ -53,12 +54,30 @@ describe('DriverService', () => {
           name: 'João Silva',
         });
     });
-    
+
     it('Deve permitir busca por nome sem diferenciar maiúsculas e minúsculas', () => {
         service.create({ name: 'JOÃO SILVA', driversLicense: '66644928597' });
       
         const driversList = service.list({ name: 'joão' });
       
         expect(driversList).toHaveLength(1);
+    });
+
+    it('Deve atualizar um motorista', () => {
+        const driver = service.create({ name: 'João', driversLicense: '03264665471' });
+    
+        const atualizado = service.update(driver.id, {
+          name: 'João Atualizado',
+          isActive: false
+        });
+    
+        expect(atualizado.name).toBe('João Atualizado');
+        expect(atualizado.isActive).toBe(false);
+    });
+
+    it('Deve lançar AppError ao atualizar motorista inexistente', () => {
+        expect(() =>
+          service.update('id-invalido', { name: 'Teste' })
+        ).toThrow(AppError);
     });
 })

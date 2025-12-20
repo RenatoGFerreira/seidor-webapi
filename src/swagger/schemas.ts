@@ -24,6 +24,25 @@ export const driverSchemas: Record<
       driversLicense: { type: 'string', example: '18097184881' },
     },
   },
+  
+  UpdateDriver: {
+    type: 'object',
+    properties: {
+      name: {
+        type: 'string',
+        example: 'João Atualizado',
+      },
+      driversLicense: {
+        type: 'string',
+        example: '12345678900',
+      },
+      isActive: {
+        type: 'boolean',
+        example: false,
+      },
+    },
+    additionalProperties: false,
+  },
 
   ErrorResponse: {
     type: 'object',

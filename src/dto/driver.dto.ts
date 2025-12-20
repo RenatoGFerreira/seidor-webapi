@@ -29,3 +29,25 @@ export const listDriverQuerySchema = z.object({
 }).partial();
 
 export type ListDriverDTO = z.infer<typeof listDriverQuerySchema>;
+
+
+export const updateDriverSchema = z.object({
+  name: z
+    .string()
+    .min(2)
+    .regex(/^[A-Za-zÀ-ÿ\s]+$/)
+    .optional(),
+
+  driversLicense: z
+    .string()
+    .regex(/^\d+$/)
+    .min(9)
+    .optional(),
+
+  isActive: z.boolean().optional(),
+}).refine(
+  data => Object.keys(data).length > 0,
+  { message: 'Informe ao menos um campo para atualização' }
+);
+
+export type UpdateDriverDTO = z.infer<typeof updateDriverSchema>;

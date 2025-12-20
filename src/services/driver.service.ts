@@ -1,5 +1,5 @@
 import { drivers } from "../repositories/driver.repository";
-import { CreateDriverDTO, ListDriverDTO } from "../dto/driver.dto";
+import { CreateDriverDTO, ListDriverDTO, UpdateDriverDTO } from "../dto/driver.dto";
 import { Driver } from "../models/driver.model";
 import { v4 as uuid} from 'uuid'
 import { AppError } from "../errors/app.error";
@@ -42,5 +42,20 @@ export class DriverService{
         throw new AppError('Motorista não encontrado', 404);
       }
       return driver
+    }
+
+    update(id: string, data: UpdateDriverDTO) {
+      const driver = this.getById(id);
+    
+      if (!driver) {
+        throw new AppError('Motorista não encontrado', 404);
+      }
+    
+      if (data.name !== undefined) driver.name = data.name;
+      if (data.driversLicense !== undefined) driver.driversLicense = data.driversLicense;
+      if (data.isActive !== undefined) driver.isActive = data.isActive;
+    
+      driver.updatedAt = new Date();
+      return driver;
     }
 }

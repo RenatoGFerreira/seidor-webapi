@@ -102,6 +102,64 @@ export const driverPaths: OpenAPIV3.PathsObject = {
       },
     },
   },
+  put: {
+    tags: ['Drivers'],
+    summary: 'Atualizar motorista',
+    description: 'Atualiza parcialmente os dados de um motorista',
+    parameters: [
+      {
+        name: 'id',
+        in: 'path',
+        required: true,
+        schema: {
+          type: 'string',
+          format: 'uuid',
+        },
+      },
+    ],
+    requestBody: {
+      required: true,
+      content: {
+        'application/json': {
+          schema: {
+            $ref: '#/components/schemas/UpdateDriver',
+          },
+        },
+      },
+    },
+    responses: {
+      200: {
+        description: 'Motorista atualizado com sucesso',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/Driver',
+            },
+          },
+        },
+      },
+      404: {
+        description: 'Motorista não encontrado',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+          },
+        },
+      },
+      400: {
+        description: 'Erro de validação',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+          },
+        },
+      },
+    },
+  },
 },
 
 };
