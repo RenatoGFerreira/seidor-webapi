@@ -1,0 +1,34 @@
+import { OpenAPIV3 } from 'openapi-types';
+
+export const driverSchemas: Record<
+  string,
+  OpenAPIV3.SchemaObject
+> = {
+  Driver: {
+    type: 'object',
+    properties: {
+      id: { type: 'string', example: 'uuid-fake' },
+      name: { type: 'string', example: 'João Silva' },
+      driversLicense: { type: 'string', example: '18097184881' },
+      isActive: { type: 'boolean', example: true },
+      createdAt: { type: 'string', format: 'date-time' },
+      updatedAt: { type: 'string', format: 'date-time' },
+    },
+  },
+
+  CreateDriver: {
+    type: 'object',
+    required: ['name', 'driversLicense'],
+    properties: {
+      name: { type: 'string', example: 'João Silva' },
+      driversLicense: { type: 'string', example: '18097184881' },
+    },
+  },
+
+  ErrorResponse: {
+    type: 'object',
+    properties: {
+      message: { type: 'string', example: 'Motorista já cadastrado' },
+    },
+  },
+};

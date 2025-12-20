@@ -1,0 +1,44 @@
+jest.mock('uuid', () => ({
+    v4: () => 'uuid-fake'
+  }));
+
+
+import { DriverService } from '../driver.service';
+import { drivers } from '../../repositories/driver.repository';
+
+describe('DriverService', () => {
+    const service = new DriverService();
+
+    beforeEach(() => {
+        drivers.length = 0;
+    });
+
+    it('Deve criar um motorista ativo.', () => {
+        const driver = service.create({
+            name: 'João      ',
+            driversLicense: '        18097184881'
+        });
+
+        expect(driver).toHaveProperty('id');
+        expect(driver.name).toBe('João');
+        expect(driver.driversLicense).toBe('18097184881');
+        expect(driver.isActive).toBe(true);
+    })
+
+    it('Deve gerar lista de motoristas', () => {
+        service.create({ name: 'João', driversLicense: '71403162857' });
+        service.create({ name: 'Maria', driversLicense: '23429164805' });
+    
+        const driversList = service.list();
+    
+        expect(driversList.length).toBe(2);
+    })
+
+    it('Não deve permitir CNH duplicada', () => {
+        service.create({ name: 'João', driversLicense: '23429164805' });
+      
+        expect(() => {
+          service.create({ name: 'Maria', driversLicense: '23429164805' });
+        }).toThrow('Motorista já cadastrado');
+      });
+})

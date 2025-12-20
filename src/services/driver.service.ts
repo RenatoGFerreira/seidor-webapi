@@ -1,0 +1,38 @@
+import { drivers } from "../repositories/driver.repository";
+import { CreateDriverDTO, ListDriverDTO } from "../dto/driver.dto";
+import { Driver } from "../models/driver.model";
+import { v4 as uuid} from 'uuid'
+import { AppError } from "../errors/app.error";
+
+export class DriverService{
+    create(data: CreateDriverDTO): Driver {
+        const license = data.driversLicense.trim();
+        const alreadyExists = drivers.some(
+          d => d.driversLicense === license
+        );
+      
+        if (alreadyExists) {
+          throw new AppError("Motorista já cadastrado", 409);
+        }
+      
+        const now = new Date();
+      
+        const driver: Driver = {
+          id: uuid(),
+          name: data.name.trim(), 
+          driversLicense: license,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now
+        };
+      
+        drivers.push(driver);
+        return driver;
+      }
+
+    list(filters: ListDriverDTO = {}): Driver[]{
+        const { name, isActive} = filters;
+
+        return drivers.filter( d => (!name || d.name.toLowerCase().includes(name.toLowerCase())) && (isActive === undefined || d.isActive === isActive)).sort((a, b) => a.name.localeCompare(b.name));
+    }
+}
