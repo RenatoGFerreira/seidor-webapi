@@ -35,4 +35,34 @@ describe('AutomobileService', () => {
     
         expect(automobilesList.length).toBe(2);
     })
+
+    it('Não deve permitir o cadastro de dois veículos com a mesma placa', () => {
+        service.create({ licensePlate: 'ABC1234', brand: 'Ford', color: 'Azul' });
+        const act = () => service.create({ licensePlate: 'abc1234', brand: 'Fiat', color: 'Preto' });
+    
+        expect(act).toThrow(AppError);
+        expect(act).toThrow('Veículo já cadastrado');
+        try {
+            act();
+        } catch (error: any) {
+            expect(error.statusCode).toBe(409);
+        }
+    });
+
+    it('Deve lançar um erro 404 ao buscar um ID que não existe', () => {
+        const act = () => service.getById('id-inexistente');
+    
+        expect(act).toThrow(AppError);
+        expect(act).toThrow('Automóvel não encontrado');
+    });
+
+    it('Deve filtrar automóveis pela cor', () => {
+        service.create({ licensePlate: 'AAA1111', brand: 'Ford', color: 'Azul' });
+        service.create({ licensePlate: 'BBB2222', brand: 'Fiat', color: 'Preto' });
+    
+        const filtered = service.list({ color: 'Azul' });
+    
+        expect(filtered.length).toBe(1);
+        expect(filtered[0].color).toBe('azul');
+    });
 })

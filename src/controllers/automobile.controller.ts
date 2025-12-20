@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
 import { AutomobileService } from '../services/automobile.service';
 import {
+  automobileIdParamSchema,
+  updateAutomobileSchema,
   createAutomobileSchema,
-  ListAutomobileDTO,
   listAutomobileSchema
 } from '../dto/automobile.dto'
 
@@ -32,4 +33,34 @@ export class AutomobileController {
     return res.json(service.list(parsed.data));
   }
 
+  getById(req: Request, res: Response) {
+    const parsed = automobileIdParamSchema.safeParse(req.params);
+    
+    if (!parsed.success) {
+      return res.status(400).json({ errors: parsed.error.format() });
+    }
+    
+    const automobile = service.getById(parsed.data.id);
+      return res.json(automobile);
+  }
+  
+  update(req: Request, res: Response) {
+    const idParsed = automobileIdParamSchema.safeParse(req.params);
+  
+    if (!idParsed.success) {
+      return res.status(400).json({
+        errors: idParsed.error.format(),
+      });
+    }
+    
+    const bodyParsed = updateAutomobileSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      return res.status(400).json({
+        errors: bodyParsed.error.format(),
+      });
+  }
+    
+    const automobile = service.update(idParsed.data.id, bodyParsed.data);
+    return res.json(automobile);
+  }
 }

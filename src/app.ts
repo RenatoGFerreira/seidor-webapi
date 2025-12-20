@@ -11,7 +11,7 @@ const app = express();
 app.use(express.json());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use('/drivers', driverRoutes)
-app.use('/automobile', automobileRoutes)
+app.use('/automobiles', automobileRoutes)
 
 app.get("/health", (req: Request, res: Response) => {
     return res.status(200).json({ status: "ok" });

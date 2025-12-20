@@ -1,6 +1,6 @@
 import { automobiles } from '../repositories/automobile.repository';
 import { Automobile } from '../models/automobile.model';
-import { CreateAutomobileDTO, createAutomobileSchema, ListAutomobileDTO } from '../dto/automobile.dto';
+import { CreateAutomobileDTO, UpdateAutomobileDTO, ListAutomobileDTO } from '../dto/automobile.dto';
 import { v4 as uuid } from 'uuid';
 import { AppError } from "../errors/app.error";
 
@@ -43,5 +43,29 @@ export class AutomobileService {
           (!brand || a.brand.includes(brand.toLowerCase())) &&
           (!color || a.color.includes(color.toLowerCase()))
         );
+    }
+
+    getById(id: string): Automobile | undefined {
+      const automobile = automobiles.find(a =>a.id === id);
+      if(!automobile){
+        throw new AppError('Automóvel não encontrado', 404);
       }
+      return automobile
+    }
+    
+    update(id: string, data: UpdateAutomobileDTO) {
+          const automobile = this.getById(id);
+        
+          if (!automobile) {
+            throw new AppError('Automovel não encontrado', 404);
+          }
+        
+          if (data.licensePlate !== undefined) automobile.licensePlate = data.licensePlate;
+          if (data.brand !== undefined) automobile.brand = data.brand;
+          if (data.color !== undefined) automobile.color = data.color;
+          if (data.isActive !== undefined) automobile.isActive = data.isActive;
+        
+          automobile.updatedAt = new Date();
+          return automobile;
+        }
 }

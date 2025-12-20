@@ -233,8 +233,6 @@ export const driverPaths: OpenAPIV3.PathsObject = {
   },
 };
 
-
-
 export const automobilePath: OpenAPIV3.PathsObject = {
   '/automobile': {
     post: {
@@ -305,5 +303,44 @@ export const automobilePath: OpenAPIV3.PathsObject = {
         },
       },
     },
+  },
+  '/automobile/{id}': {
+    get: {
+      tags: ['Automóveis'],
+      summary: 'Obter automóvel por ID',
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }
+      ],
+      responses: {
+        200: {
+          description: 'Automóvel encontrado',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Automobile' } } }
+        },
+        404: { description: 'Automóvel não encontrado' }
+      }
+    },
+
+    put: {
+      tags: ['Automóveis'],
+      summary: 'Atualizar automóvel',
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }
+      ],
+      requestBody: {
+        content: {
+          'application/json': {
+            schema: { $ref: '#/components/schemas/UpdateAutomobile' }
+          }
+        }
+      },
+      responses: {
+        200: {
+          description: 'Automóvel atualizado com sucesso',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Automobile' } } }
+        },
+        400: { description: 'Dados de atualização inválidos' },
+        404: { description: 'Automóvel não encontrado' }
+      }
+    }
   }
 }
