@@ -232,3 +232,78 @@ export const driverPaths: OpenAPIV3.PathsObject = {
     },
   },
 };
+
+
+
+export const automobilePath: OpenAPIV3.PathsObject = {
+  '/automobile': {
+    post: {
+      tags: ['Automóveis'],
+      summary: 'Criar automóvel',
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/CreateAutomobile',
+            },
+          },
+        },
+      },
+      responses: {
+        201: {
+          description: 'Automóvel criado com sucesso',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/Automobile',
+              },
+            },
+          },
+        },
+        409: {
+          description: 'Automovel já criado.',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/ErrorResponse',
+              },
+            },
+          },
+        },
+      },
+    },
+
+    get: {
+      tags: ['Automóveis'],
+      summary: 'Listar automóveis',
+      parameters: [
+        {
+          name: 'name',
+          in: 'query',
+          schema: { type: 'string' },
+        },
+        {
+          name: 'isActive',
+          in: 'query',
+          schema: { type: 'boolean' },
+        },
+      ],
+      responses: {
+        200: {
+          description: 'Lista de automoveis',
+          content: {
+            'application/json': {
+              schema: {
+                type: 'array',
+                items: {
+                  $ref: '#/components/schemas/Automobile',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  }
+}

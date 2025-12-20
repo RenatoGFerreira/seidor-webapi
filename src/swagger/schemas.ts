@@ -51,3 +51,38 @@ export const driverSchemas: Record<
     },
   },
 };
+
+export const automobileSchemas: Record<
+  string,
+  OpenAPIV3.SchemaObject
+> = {
+  Automobile: {
+    type: 'object',
+    properties: {
+      id: { type: 'string', example: 'uuid-fake' },
+      licensePlate: { type: 'string', example: 'XXX1111' },
+      brand: { type: 'string', example: 'pegeout' },
+      color: {type: 'string', example: 'gray'},
+      isActive: { type: 'boolean', example: true },
+      createdAt: { type: 'string', format: 'date-time' },
+      updatedAt: { type: 'string', format: 'date-time' },
+    },
+  },
+
+  CreateAutomobile: {
+    type: 'object',
+    required: ['licensePlate', 'brand', 'color'],
+    properties: {
+      licensePlate: { type: 'string', example: 'XXX1111' },
+      brand: { type: 'string', example: 'pegeout' },
+      color: { type: 'string', example: 'gray' },
+    },
+  },
+
+  ErrorResponse: {
+    type: 'object',
+    properties: {
+      message: { type: 'string', example: 'Automóvel já cadastrado' },
+    },
+  },
+};
