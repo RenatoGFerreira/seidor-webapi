@@ -42,6 +42,7 @@ export class DriverController {
 
   update(req: Request, res: Response) {
     const idParsed = driverIdParamSchema.safeParse(req.params);
+
     if (!idParsed.success) {
       return res.status(400).json({
         errors: idParsed.error.format(),
@@ -57,5 +58,33 @@ export class DriverController {
   
     const driver = service.update(idParsed.data.id, bodyParsed.data);
     return res.json(driver);
+  }
+
+  softDelete(req: Request, res: Response){
+    const idParsed = driverIdParamSchema.safeParse(req.params);
+    
+    if (!idParsed.success) {
+      return res.status(400).json({
+        errors: idParsed.error.format(),
+      });
+    }
+
+    const driver = service.softDelete(idParsed.data.id)
+    return res.status(200).json(driver);
+
+  }
+
+  hardDelete(req: Request, res: Response) {
+    const idParsed = driverIdParamSchema.safeParse(req.params);
+  
+    if (!idParsed.success) {
+      return res.status(400).json({
+        errors: idParsed.error.format(),
+      });
+    }
+  
+    service.hardDelete(idParsed.data.id);
+  
+    return res.status(204).send();
   }
 }

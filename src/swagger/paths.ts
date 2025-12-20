@@ -72,94 +72,163 @@ export const driverPaths: OpenAPIV3.PathsObject = {
     },
   },
   '/drivers/{id}': {
-  get: {
-    tags: ['Drivers'],
-    summary: 'Buscar motorista por ID',
-    parameters: [
-      {
-        name: 'id',
-        in: 'path',
-        required: true,
-        schema: {
-          type: 'string',
-          format: 'uuid',
-        },
-      },
-    ],
-    responses: {
-      200: {
-        description: 'Motorista encontrado',
-        content: {
-          'application/json': {
-            schema: {
-              $ref: '#/components/schemas/Driver',
-            },
-          },
-        },
-      },
-      404: {
-        description: 'Motorista não encontrado',
-      },
-    },
-  },
-  put: {
-    tags: ['Drivers'],
-    summary: 'Atualizar motorista',
-    description: 'Atualiza parcialmente os dados de um motorista',
-    parameters: [
-      {
-        name: 'id',
-        in: 'path',
-        required: true,
-        schema: {
-          type: 'string',
-          format: 'uuid',
-        },
-      },
-    ],
-    requestBody: {
-      required: true,
-      content: {
-        'application/json': {
+    get: {
+      tags: ['Drivers'],
+      summary: 'Buscar motorista por ID',
+      parameters: [
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
           schema: {
-            $ref: '#/components/schemas/UpdateDriver',
+            type: 'string',
+            format: 'uuid',
+          },
+        },
+      ],
+      responses: {
+        200: {
+          description: 'Motorista encontrado',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/Driver',
+              },
+            },
+          },
+        },
+        404: {
+          description: 'Motorista não encontrado',
+        },
+      },
+    },
+    put: {
+      tags: ['Drivers'],
+      summary: 'Atualizar motorista',
+      description: 'Atualiza parcialmente os dados de um motorista',
+      parameters: [
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          schema: {
+            type: 'string',
+            format: 'uuid',
+          },
+        },
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/UpdateDriver',
+            },
+          },
+        },
+      },
+      responses: {
+        200: {
+          description: 'Motorista atualizado com sucesso',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/Driver',
+              },
+            },
+          },
+        },
+        404: {
+          description: 'Motorista não encontrado',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/ErrorResponse',
+              },
+            },
+          },
+        },
+        400: {
+          description: 'Erro de validação',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/ErrorResponse',
+              },
+            },
           },
         },
       },
     },
-    responses: {
-      200: {
-        description: 'Motorista atualizado com sucesso',
-        content: {
-          'application/json': {
-            schema: {
-              $ref: '#/components/schemas/Driver',
+    delete: {
+      tags: ['Drivers'],
+      summary: 'Remove um motorista definitivamente',
+      parameters: [
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          schema: { type: 'string', format: 'uuid' },
+        },
+      ],
+      responses: {
+        204: {
+          description: 'Motorista removido com sucesso',
+        },
+        404: {
+          description: 'Motorista não encontrado',
+        },
+      },
+    }
+  },
+' /drivers/{id}/inativar': {
+    patch: {
+      tags: ['Drivers'],
+      summary: 'Inativar motorista (soft delete)',
+      description: 'Marca o motorista como inativo sem removê-lo do sistema',
+      parameters: [
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          schema: {
+            type: 'string',
+            format: 'uuid',
+          },
+        },
+      ],
+      responses: {
+        200: {
+          description: 'Motorista inativado com sucesso',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/Driver',
+              },
             },
           },
         },
-      },
-      404: {
-        description: 'Motorista não encontrado',
-        content: {
-          'application/json': {
-            schema: {
-              $ref: '#/components/schemas/ErrorResponse',
+        404: {
+          description: 'Motorista não encontrado',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/ErrorResponse',
+              },
             },
           },
         },
-      },
-      400: {
-        description: 'Erro de validação',
-        content: {
-          'application/json': {
-            schema: {
-              $ref: '#/components/schemas/ErrorResponse',
+        400: {
+          description: 'ID inválido',
+          content: {
+            'application/json': {
+              schema: {
+                $ref: '#/components/schemas/ErrorResponse',
+              },
             },
           },
         },
       },
     },
   },
-},
-
 };

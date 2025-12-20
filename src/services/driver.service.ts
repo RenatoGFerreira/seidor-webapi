@@ -58,4 +58,30 @@ export class DriverService{
       driver.updatedAt = new Date();
       return driver;
     }
+
+    softDelete(id: string): Driver {
+      const driver = this.getById(id);
+    
+      if (!driver) {
+        throw new AppError('Motorista não encontrado', 404);
+      }
+      if (!driver.isActive) {
+        return driver;
+      }
+    
+      driver.isActive = false;
+      driver.updatedAt = new Date();
+    
+      return driver;
+    }
+
+    hardDelete(id: string): void {
+      const index = drivers.findIndex(d => d.id === id);
+    
+      if (index === -1) {
+        throw new AppError('Motorista não encontrado', 404);
+      }
+    
+      drivers.splice(index, 1);
+    }
 }
