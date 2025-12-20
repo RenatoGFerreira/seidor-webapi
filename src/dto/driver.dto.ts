@@ -14,7 +14,18 @@ export const createDriverSchema = z.object({
 
 export type CreateDriverDTO = z.infer<typeof createDriverSchema>;
 
-export interface ListDriverDTO {
-  name?: string;
-  isActive?: boolean;
-}
+export const driverIdParamSchema = z.object({
+  id: z.string().uuid(),
+});
+
+export type DriverIdParamDTO = z.infer<typeof driverIdParamSchema>;
+
+export const listDriverQuerySchema = z.object({
+  name: z.string().optional(),
+  isActive: z
+    .enum(["true", "false"])
+    .optional()
+    .transform(v => (v === undefined ? undefined : v === 'true')),
+}).partial();
+
+export type ListDriverDTO = z.infer<typeof listDriverQuerySchema>;

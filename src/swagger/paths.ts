@@ -71,4 +71,37 @@ export const driverPaths: OpenAPIV3.PathsObject = {
       },
     },
   },
+  '/drivers/{id}': {
+  get: {
+    tags: ['Drivers'],
+    summary: 'Buscar motorista por ID',
+    parameters: [
+      {
+        name: 'id',
+        in: 'path',
+        required: true,
+        schema: {
+          type: 'string',
+          format: 'uuid',
+        },
+      },
+    ],
+    responses: {
+      200: {
+        description: 'Motorista encontrado',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/Driver',
+            },
+          },
+        },
+      },
+      404: {
+        description: 'Motorista não encontrado',
+      },
+    },
+  },
+},
+
 };

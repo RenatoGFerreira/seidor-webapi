@@ -40,5 +40,25 @@ describe('DriverService', () => {
         expect(() => {
           service.create({ name: 'Maria', driversLicense: '23429164805' });
         }).toThrow('Motorista já cadastrado');
-      });
+    });
+
+    it('Deve filtrar motoristas pelo nome, ignorando maiúsculas/minúsculas', () => {
+        service.create({ name: 'João Silva', driversLicense: '66644928597' });
+        service.create({ name: 'Maria Miranda', driversLicense: '16781631307' });
+      
+        const driversList = service.list({ name: 'joão' });
+      
+        expect(driversList).toHaveLength(1);
+        expect(driversList[0]).toMatchObject({
+          name: 'João Silva',
+        });
+    });
+    
+    it('Deve permitir busca por nome sem diferenciar maiúsculas e minúsculas', () => {
+        service.create({ name: 'JOÃO SILVA', driversLicense: '66644928597' });
+      
+        const driversList = service.list({ name: 'joão' });
+      
+        expect(driversList).toHaveLength(1);
+    });
 })

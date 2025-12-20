@@ -28,11 +28,19 @@ export class DriverService{
       
         drivers.push(driver);
         return driver;
-      }
+    }
 
     list(filters: ListDriverDTO = {}): Driver[]{
         const { name, isActive} = filters;
 
         return drivers.filter( d => (!name || d.name.toLowerCase().includes(name.toLowerCase())) && (isActive === undefined || d.isActive === isActive)).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    getById(id: string): Driver | undefined {
+      const driver = drivers.find(d =>d.id === id);
+      if(!driver){
+        throw new AppError('Motorista não encontrado', 404);
+      }
+      return driver
     }
 }
