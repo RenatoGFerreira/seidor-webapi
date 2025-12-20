@@ -5,8 +5,8 @@ import { driverSchemas } from './schemas';
 export const swaggerSpec: OpenAPIV3.Document = {
   openapi: '3.0.0',
   info: {
-    title: 'Drivers API',
-    description: 'API para gerenciamento de motoristas',
+    title: 'Seidor WebAPI',
+    description: 'API para gerenciamento de motoristas, carros e suas utilizações.',
     version: '1.0.0',
   },
   servers: [

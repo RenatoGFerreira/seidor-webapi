@@ -30,10 +30,18 @@ export class DriverService{
         return driver;
     }
 
-    list(filters: ListDriverDTO = {}): Driver[]{
-        const { name, isActive} = filters;
-
-        return drivers.filter( d => (!name || d.name.toLowerCase().includes(name.toLowerCase())) && (isActive === undefined || d.isActive === isActive)).sort((a, b) => a.name.localeCompare(b.name));
+    list(filters: ListDriverDTO = {}): Driver[] {
+      const {
+        name,
+        isActive = true, 
+      } = filters;
+    
+      return drivers
+        .filter(d =>
+          d.isActive === isActive &&
+          (!name || d.name.toLowerCase().includes(name.toLowerCase()))
+        )
+        .sort((a, b) => a.name.localeCompare(b.name));
     }
 
     getById(id: string): Driver | undefined {

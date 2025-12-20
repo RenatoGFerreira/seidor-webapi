@@ -3,7 +3,7 @@ import { OpenAPIV3 } from 'openapi-types';
 export const driverPaths: OpenAPIV3.PathsObject = {
   '/drivers': {
     post: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Criar motorista',
       requestBody: {
         required: true,
@@ -40,7 +40,7 @@ export const driverPaths: OpenAPIV3.PathsObject = {
     },
 
     get: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Listar motoristas',
       parameters: [
         {
@@ -73,7 +73,7 @@ export const driverPaths: OpenAPIV3.PathsObject = {
   },
   '/drivers/{id}': {
     get: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Buscar motorista por ID',
       parameters: [
         {
@@ -103,7 +103,7 @@ export const driverPaths: OpenAPIV3.PathsObject = {
       },
     },
     put: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Atualizar motorista',
       description: 'Atualiza parcialmente os dados de um motorista',
       parameters: [
@@ -161,7 +161,7 @@ export const driverPaths: OpenAPIV3.PathsObject = {
       },
     },
     delete: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Remove um motorista definitivamente',
       parameters: [
         {
@@ -183,7 +183,7 @@ export const driverPaths: OpenAPIV3.PathsObject = {
   },
 ' /drivers/{id}/inativar': {
     patch: {
-      tags: ['Drivers'],
+      tags: ['Motoristas'],
       summary: 'Inativar motorista (soft delete)',
       description: 'Marca o motorista como inativo sem removê-lo do sistema',
       parameters: [

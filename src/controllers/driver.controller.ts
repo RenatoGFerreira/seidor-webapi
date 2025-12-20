@@ -20,11 +20,12 @@ export class DriverController {
   list(req: Request, res: Response) {
     const filters: ListDriverDTO = {
       name: req.query.name as string | undefined,
-      isActive: req.query.isActive
-        ? req.query.isActive === "true"
-        : undefined,
+      isActive:
+        req.query.isActive !== undefined
+          ? req.query.isActive === 'true'
+          : undefined,
     };
-
+  
     const motoristas = service.list(filters);
     return res.json(motoristas);
   }
