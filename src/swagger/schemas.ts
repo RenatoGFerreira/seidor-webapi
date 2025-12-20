@@ -86,3 +86,30 @@ export const automobileSchemas: Record<
     },
   },
 };
+
+export const usageSchemas: Record<string, OpenAPIV3.SchemaObject> = {
+  Usage: {
+    type: 'object',
+    properties: {
+      id: { type: 'string', example: 'uuid-fake' },
+      driverId: { type: 'string', format: 'uuid', example: 'uuid-driver' },
+      automobileId: { type: 'string', format: 'uuid', example: 'uuid-auto' },
+      reason: { type: 'string', example: 'Entrega de documentos' },
+      initialDate: { type: 'string', format: 'date-time' },
+      endDate: { type: 'string', format: 'date-time', nullable: true },
+      // Para o seu método list() que retorna dados formatados:
+      driver: { type: 'string', example: 'João Silva' },
+      automobile: { type: 'string', example: 'Ford - ABC1234' }
+    },
+  },
+
+  CreateUsage: {
+    type: 'object',
+    required: ['driverId', 'automobileId', 'reason'],
+    properties: {
+      driverId: { type: 'string', format: 'uuid' },
+      automobileId: { type: 'string', format: 'uuid' },
+      reason: { type: 'string', minLength: 3, example: 'Uso comercial' },
+    },
+  },
+};

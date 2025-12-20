@@ -376,3 +376,61 @@ export const automobilePath: OpenAPIV3.PathsObject = {
     }
   }
 }
+
+export const usagePaths: OpenAPIV3.PathsObject = {
+  '/usages': {
+    post: {
+      tags: ['Utilização'],
+      summary: 'Registrar início de uso',
+      description: 'Cria um novo registro de uso. Valida se motorista e carro estão disponíveis.',
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': { schema: { $ref: '#/components/schemas/CreateUsage' } },
+        },
+      },
+      responses: {
+        201: {
+          description: 'Uso registrado com sucesso',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Usage' } } },
+        },
+        400: {
+          description: 'Regra de negócio violada (Motorista ou Carro ocupado)',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } },
+        },
+        404: { description: 'Motorista ou Carro não encontrado' }
+      },
+    },
+    get: {
+      tags: ['Utilização'],
+      summary: 'Listar todas as utilizações',
+      responses: {
+        200: {
+          description: 'Lista de utilizações com nomes de motoristas e carros',
+          content: {
+            'application/json': {
+              schema: { type: 'array', items: { $ref: '#/components/schemas/Usage' } },
+            },
+          },
+        },
+      },
+    },
+  },
+  '/usages/{id}/finalizar': {
+    put: {
+      tags: ['Utilização'],
+      summary: 'Finalizar uso de automóvel',
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }
+      ],
+      responses: {
+        200: {
+          description: 'Uso finalizado com sucesso',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Usage' } } },
+        },
+        400: { description: 'Utilização já finalizada' },
+        404: { description: 'Registro de utilização não encontrado' }
+      },
+    },
+  },
+};

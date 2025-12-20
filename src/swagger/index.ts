@@ -1,6 +1,6 @@
 import { OpenAPIV3 } from 'openapi-types';
-import { automobilePath, driverPaths } from './paths';
-import { automobileSchemas, driverSchemas } from './schemas';
+import { automobilePath, driverPaths, usagePaths } from './paths';
+import { automobileSchemas, driverSchemas, usageSchemas } from './schemas';
 
 export const swaggerSpec: OpenAPIV3.Document = {
   openapi: '3.0.0',
@@ -16,12 +16,14 @@ export const swaggerSpec: OpenAPIV3.Document = {
   ],
   paths: {
     ...driverPaths,
-    ...automobilePath
+    ...automobilePath,
+    ...usagePaths
   },
   components: {
     schemas: {
       ...driverSchemas,
-      ...automobileSchemas
+      ...automobileSchemas,
+      ...usageSchemas
     },
   },
 };
