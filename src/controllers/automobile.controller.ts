@@ -63,4 +63,32 @@ export class AutomobileController {
     const automobile = service.update(idParsed.data.id, bodyParsed.data);
     return res.json(automobile);
   }
+
+  softDelete(req: Request, res: Response){
+      const idParsed = automobileIdParamSchema.safeParse(req.params);
+      
+      if (!idParsed.success) {
+        return res.status(400).json({
+          errors: idParsed.error.format(),
+        });
+      }
+  
+      const automobile = service.softDelete(idParsed.data.id)
+      return res.status(200).json(automobile);
+  
+  }
+  
+  hardDelete(req: Request, res: Response) {
+    const idParsed = automobileIdParamSchema.safeParse(req.params);
+    
+    if (!idParsed.success) {
+      return res.status(400).json({
+        errors: idParsed.error.format(),
+      });
+    }
+    
+    service.hardDelete(idParsed.data.id);
+    
+    return res.status(204).send();
+  }
 }

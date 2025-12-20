@@ -242,9 +242,7 @@ export const automobilePath: OpenAPIV3.PathsObject = {
         required: true,
         content: {
           'application/json': {
-            schema: {
-              $ref: '#/components/schemas/CreateAutomobile',
-            },
+            schema: { $ref: '#/components/schemas/CreateAutomobile' },
           },
         },
       },
@@ -253,19 +251,15 @@ export const automobilePath: OpenAPIV3.PathsObject = {
           description: 'Automóvel criado com sucesso',
           content: {
             'application/json': {
-              schema: {
-                $ref: '#/components/schemas/Automobile',
-              },
+              schema: { $ref: '#/components/schemas/Automobile' },
             },
           },
         },
         409: {
-          description: 'Automovel já criado.',
+          description: 'Automóvel já cadastrado',
           content: {
             'application/json': {
-              schema: {
-                $ref: '#/components/schemas/ErrorResponse',
-              },
+              schema: { $ref: '#/components/schemas/ErrorResponse' },
             },
           },
         },
@@ -277,26 +271,32 @@ export const automobilePath: OpenAPIV3.PathsObject = {
       summary: 'Listar automóveis',
       parameters: [
         {
-          name: 'name',
+          name: 'brand',
           in: 'query',
           schema: { type: 'string' },
+          description: 'Filtrar por marca'
+        },
+        {
+          name: 'color',
+          in: 'query',
+          schema: { type: 'string' },
+          description: 'Filtrar por cor'
         },
         {
           name: 'isActive',
           in: 'query',
-          schema: { type: 'boolean' },
+          schema: { type: 'boolean', default: true },
+          description: 'Filtrar por status ativo/inativo'
         },
       ],
       responses: {
         200: {
-          description: 'Lista de automoveis',
+          description: 'Lista de automóveis',
           content: {
             'application/json': {
               schema: {
                 type: 'array',
-                items: {
-                  $ref: '#/components/schemas/Automobile',
-                },
+                items: { $ref: '#/components/schemas/Automobile' },
               },
             },
           },
@@ -316,7 +316,10 @@ export const automobilePath: OpenAPIV3.PathsObject = {
           description: 'Automóvel encontrado',
           content: { 'application/json': { schema: { $ref: '#/components/schemas/Automobile' } } }
         },
-        404: { description: 'Automóvel não encontrado' }
+        404: { 
+          description: 'Automóvel não encontrado',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        }
       }
     },
 
@@ -339,6 +342,35 @@ export const automobilePath: OpenAPIV3.PathsObject = {
           content: { 'application/json': { schema: { $ref: '#/components/schemas/Automobile' } } }
         },
         400: { description: 'Dados de atualização inválidos' },
+        404: { description: 'Automóvel não encontrado' }
+      }
+    },
+
+    delete: {
+      tags: ['Automóveis'],
+      summary: 'Excluir automóvel permanentemente (Hard Delete)',
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }
+      ],
+      responses: {
+        204: { description: 'Automóvel excluído com sucesso' },
+        404: { description: 'Automóvel não encontrado' }
+      }
+    }
+  },
+
+  '/automobile/{id}/inativar': {
+    patch: {
+      tags: ['Automóveis'],
+      summary: 'Inativar automóvel (Soft Delete)',
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }
+      ],
+      responses: {
+        200: {
+          description: 'Automóvel inativado com sucesso',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Automobile' } } }
+        },
         404: { description: 'Automóvel não encontrado' }
       }
     }

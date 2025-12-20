@@ -9,7 +9,7 @@ export class AutomobileService {
       const now = new Date();
       const licensePlate = data.licensePlate.trim().toUpperCase();
       const alreadyExists = automobiles.some(
-        d => d.licensePlate === licensePlate
+        a => a.licensePlate === licensePlate
       );
       if (alreadyExists) {
               throw new AppError("Veículo já cadastrado", 409);
@@ -54,18 +54,44 @@ export class AutomobileService {
     }
     
     update(id: string, data: UpdateAutomobileDTO) {
-          const automobile = this.getById(id);
+      const automobile = this.getById(id);
         
-          if (!automobile) {
-            throw new AppError('Automovel não encontrado', 404);
-          }
+      if (!automobile) {
+        throw new AppError('Automovel não encontrado', 404);
+      }
         
-          if (data.licensePlate !== undefined) automobile.licensePlate = data.licensePlate;
-          if (data.brand !== undefined) automobile.brand = data.brand;
-          if (data.color !== undefined) automobile.color = data.color;
-          if (data.isActive !== undefined) automobile.isActive = data.isActive;
+      if (data.licensePlate !== undefined) automobile.licensePlate = data.licensePlate;
+      if (data.brand !== undefined) automobile.brand = data.brand;
+      if (data.color !== undefined) automobile.color = data.color;
+      if (data.isActive !== undefined) automobile.isActive = data.isActive;
         
-          automobile.updatedAt = new Date();
-          return automobile;
-        }
+      automobile.updatedAt = new Date();
+      return automobile;
+    }
+
+    softDelete(id: string): Automobile {
+      const automobile = this.getById(id);
+      
+      if (!automobile) {
+        throw new AppError('Automóvel não encontrado', 404);
+      }
+      if (!automobile.isActive) {
+        return automobile;
+      }
+      
+      automobile.isActive = false;
+      automobile.updatedAt = new Date();
+      
+      return automobile;
+    }
+  
+    hardDelete(id: string): void {
+      const index = automobiles.findIndex(a => a.id === id);
+      
+      if (index === -1) {
+        throw new AppError('Automóvel não encontrado', 404);
+      }
+      
+      automobiles.splice(index, 1);
+    }
 }
